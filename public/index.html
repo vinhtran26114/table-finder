@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Table Finder</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header>
+      <h1>Table Finder</h1>
+      <p>Scan local folders for table usage in .sql/.cs (optional .xml/.dtsx).</p>
+    </header>
+
+    <main>
+      <form id="scan-form">
+        <div class="field">
+          <label for="folder">Folder</label>
+          <input id="folder" name="folder" type="text" placeholder="./demo" value="./demo" required />
+        </div>
+        <div class="field">
+          <label for="table">Table Name</label>
+          <input id="table" name="table" type="text" placeholder="tbl_inbound_usage_trans" required />
+        </div>
+        <div class="row">
+          <label class="checkbox"><input id="xml" type="checkbox" /> Include .xml</label>
+          <label class="checkbox"><input id="dtsx" type="checkbox" /> Include .dtsx</label>
+        </div>
+        <div class="row">
+          <label class="checkbox"><input id="export-md" type="checkbox" /> Export Markdown</label>
+          <input id="md-path" type="text" placeholder="output/usage-report.md" value="output/usage-report.md" disabled />
+        </div>
+        <div class="actions">
+          <button type="submit">Scan</button>
+        </div>
+      </form>
+
+      <section id="status" class="status"></section>
+
+      <section id="results" class="results"></section>
+    </main>
+
+    <script src="app.js" type="module"></script>
+  </body>
+  </html>
